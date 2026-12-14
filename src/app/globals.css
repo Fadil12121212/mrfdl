@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --border: #dcd9d0;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --badge-bg: #eeece6;
+}
+
+html.dark {
+  --bg: #141312;
+  --surface: #1c1b19;
+  --border: #2e2c28;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --badge-bg: #262421;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-badge-bg: var(--badge-bg);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
