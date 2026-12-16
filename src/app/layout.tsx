@@ -16,10 +16,15 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mrfdl.vercel.app";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://muhammad-ahmad-fadilah.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: siteUrl,
+  },
   title: "Muhammad Ahmad Fadilah — Full-Stack Web Developer & UI/UX Designer",
   description:
     "Portofolio resmi Muhammad Ahmad Fadilah. Kumpulan aplikasi web utilitas berbasis browser, sistem kasir operasional, dan Progressive Web App (PWA) local-first berbasis Next.js dan TypeScript.",

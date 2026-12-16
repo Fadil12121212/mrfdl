@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export type FilterKey = "all" | "web-pwa" | "ai-wasm" | "mobile";
+export type FilterKey =
+  | "all"
+  | "web-pwa"
+  | "full-stack"
+  | "ai-wasm"
+  | "ui-ux"
+  | "mobile";
 
 export interface ProjectItem {
   index: string;
@@ -12,8 +18,9 @@ export interface ProjectItem {
   flagship?: boolean;
   description: string;
   metrics?: string[];
+  showWireframe?: boolean;
   appUrl?: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   techStack: string[];
 }
 
@@ -24,7 +31,9 @@ interface ProjectCatalogProps {
 const FILTER_TABS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "Semua" },
   { key: "web-pwa", label: "Web & PWA" },
+  { key: "full-stack", label: "Full-Stack" },
   { key: "ai-wasm", label: "AI / WASM" },
+  { key: "ui-ux", label: "UI/UX" },
   { key: "mobile", label: "Mobile" },
 ];
 
@@ -36,6 +45,39 @@ function ArrowUpRightIcon() {
     >
       ↗
     </span>
+  );
+}
+
+function TicketWireframePreview() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mt-5 rounded-lg border border-[#27272A] bg-[#09090B] p-3 text-[#FAFAFA]"
+    >
+      <div className="flex items-center justify-between border-b border-[#27272A] pb-2 font-mono text-[10px] tracking-wider text-[#A1A1AA]">
+        <span>E-TICKET · SEKTOR 12</span>
+        <span className="text-[#14B8A6]">AKTIF</span>
+      </div>
+      <div className="mt-2.5 flex items-center justify-between gap-2 rounded-md border border-[#27272A] bg-[#111113] px-3 py-2">
+        <div>
+          <p className="text-xs font-semibold tracking-tight text-[#FAFAFA]">
+            PERSIJA vs PERSEBAYA
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#A1A1AA]">
+            GBK · KODE GR-2026-04
+          </p>
+        </div>
+        <span className="rounded border border-[#27272A] bg-[#18181B] px-2 py-1 font-mono text-[10px] text-[#FAFAFA]">
+          QR
+        </span>
+      </div>
+      <div className="mt-2.5 grid grid-cols-4 gap-1 border-t border-[#27272A] pt-2 text-center font-mono text-[10px] text-[#A1A1AA]">
+        <span>Beranda</span>
+        <span className="font-semibold text-[#14B8A6]">Tiket</span>
+        <span>Merch</span>
+        <span>Away</span>
+      </div>
+    </div>
   );
 }
 
@@ -54,16 +96,14 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
 
   return (
     <section id="katalog" className="mt-16 scroll-mt-24 sm:mt-24">
-      <div className="mb-6 flex flex-col gap-4 border-b border-[#E4E4E0] pb-4 dark:border-[#27272A] sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="text-xl font-bold tracking-[-0.02em] text-[#111113] dark:text-[#FAFAFA] sm:text-2xl">
-              Katalog Utilitas &amp; Proyek Pilihan
-            </h2>
-            <span className="font-mono text-xs font-medium tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
-              {countLabel}
-            </span>
-          </div>
+      <div className="mb-6 flex flex-col gap-4 border-b border-[#E4E4E0] pb-4 dark:border-[#27272A]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#111113] dark:text-[#FAFAFA] sm:text-2xl">
+            Katalog Utilitas &amp; Proyek Pilihan
+          </h2>
+          <span className="font-mono text-xs font-medium tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
+            {countLabel}
+          </span>
         </div>
 
         <div
@@ -134,10 +174,12 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                     ))}
                   </div>
                 ) : null}
+
+                {project.showWireframe ? <TicketWireframePreview /> : null}
               </div>
 
               <div className="mt-6">
-                <div className="mb-5 flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
@@ -148,28 +190,32 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  {project.appUrl ? (
-                    <a
-                      href={project.appUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#0F766E]/90 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#14B8A6]/90"
-                    >
-                      <span>Buka Aplikasi</span>
-                      <ArrowUpRightIcon />
-                    </a>
-                  ) : null}
-                  <a
-                    href={project.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FAFAFA] px-4 py-2 text-xs font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
-                  >
-                    <span>Kode Sumber</span>
-                    <ArrowUpRightIcon />
-                  </a>
-                </div>
+                {project.appUrl || project.sourceUrl ? (
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    {project.appUrl ? (
+                      <a
+                        href={project.appUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#0F766E]/90 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#14B8A6]/90"
+                      >
+                        <span>Buka Aplikasi</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    ) : null}
+                    {project.sourceUrl ? (
+                      <a
+                        href={project.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FAFAFA] px-4 py-2 text-xs font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
+                      >
+                        <span>Kode Sumber</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}
@@ -218,28 +264,32 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {project.appUrl ? (
-                    <a
-                      href={project.appUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#0F766E]/90 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#14B8A6]/90"
-                    >
-                      <span>Buka Aplikasi</span>
-                      <ArrowUpRightIcon />
-                    </a>
-                  ) : null}
-                  <a
-                    href={project.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
-                  >
-                    <span>Kode Sumber</span>
-                    <ArrowUpRightIcon />
-                  </a>
-                </div>
+                {project.appUrl || project.sourceUrl ? (
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {project.appUrl ? (
+                      <a
+                        href={project.appUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#0F766E]/90 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#14B8A6]/90"
+                      >
+                        <span>Buka Aplikasi</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    ) : null}
+                    {project.sourceUrl ? (
+                      <a
+                        href={project.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
+                      >
+                        <span>Kode Sumber</span>
+                        <ArrowUpRightIcon />
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}

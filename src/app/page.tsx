@@ -1,6 +1,7 @@
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { ProjectCatalog, type ProjectItem } from "@/components/ProjectCatalog";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/data/profile";
 
 const GITHUB_PROFILE_URL = "https://github.com/Fadil12121212";
 const RAWATMOTOR_URL = "https://rawatmotor-dusky.vercel.app";
@@ -12,7 +13,7 @@ function getOptionalUrl(value: string | undefined): string | undefined {
 }
 
 const HERO_METRICS = [
-  "05 Proyek Terpublikasi",
+  "07 Proyek & Studi Kasus",
   "Arsitektur Local-First & WASM",
   "Next.js · TypeScript · Figma",
 ];
@@ -38,6 +39,8 @@ const TECHNICAL_PRINCIPLES = [
 export default function HomePage() {
   const bacaberkasUrl = getOptionalUrl(process.env.NEXT_PUBLIC_BACABERKAS_URL);
   const simpanklipUrl = getOptionalUrl(process.env.NEXT_PUBLIC_SIMPANKLIP_URL);
+  const contactEmail = CONTACT_EMAIL.trim();
+  const linkedInUrl = LINKEDIN_URL.trim();
 
   const projects: ProjectItem[] = [
     {
@@ -68,6 +71,33 @@ export default function HomePage() {
     },
     {
       index: "03",
+      name: "Fadil Cell & Mart",
+      category: "FULL-STACK POS · RETAIL & PPOB",
+      filter: "full-stack",
+      flagship: true,
+      description:
+        "Sistem kasir (POS), manajemen stok, dan pembukuan toko ritel terpadu untuk transaksi sembako dan produk digital/PPOB. Mendukung pembagian peran kasir berbasis PIN, pencatatan multi-dompet dan kasbon, rekonsiliasi shift, analitik laba rugi, serta cetak struk thermal 58mm.",
+      metrics: ["POS & PPOB", "Struk Thermal 58mm", "106 Unit Test"],
+      techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "SQLite", "Prisma"],
+    },
+    {
+      index: "04",
+      name: "GR Persija — Giacarta Ragazzi",
+      category: "UI/UX DESIGN SYSTEM · FIGMA",
+      filter: "ui-ux",
+      flagship: true,
+      description:
+        "Eksplorasi sistem desain aplikasi mobile bertema gelap (Dark Mode) untuk komunitas suporter sepak bola—mencakup alur pemesanan tiket pertandingan, katalog merchandise, dan pelacakan perjalanan tandang (away-day).",
+      showWireframe: true,
+      techStack: [
+        "Figma",
+        "UI/UX Design",
+        "Dark Mode System",
+        "Mobile Prototyping",
+      ],
+    },
+    {
+      index: "05",
       name: "BacaBerkas",
       category: "UTILITAS DOKUMEN",
       filter: "web-pwa",
@@ -78,7 +108,7 @@ export default function HomePage() {
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
-      index: "04",
+      index: "06",
       name: "SimpanKlip",
       category: "ARSIP TAUTAN",
       filter: "web-pwa",
@@ -89,7 +119,7 @@ export default function HomePage() {
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
-      index: "05",
+      index: "07",
       name: "Student Deadline Reminder",
       category: "MOBILE · FLUTTER",
       filter: "mobile",
@@ -173,11 +203,12 @@ export default function HomePage() {
           </p>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            Mahasiswa Sistem Informasi yang merancang dan membangun aplikasi web
-            utilitas berbasis browser, sistem kasir operasional, serta
-            Progressive Web App (PWA) berarsitektur local-first. Berfokus pada
-            kecepatan akses, privasi data di perangkat pengguna, dan antarmuka
-            bersih menggunakan Next.js, TypeScript, serta Tailwind CSS.
+            Mahasiswa Sistem Informasi di Universitas Bina Sarana Informatika
+            yang merancang dan membangun aplikasi web utilitas berbasis browser,
+            sistem kasir operasional, serta Progressive Web App (PWA)
+            berarsitektur local-first. Berfokus pada kecepatan akses, privasi
+            data di perangkat pengguna, dan desain antarmuka bersih menggunakan
+            Next.js, TypeScript, Tailwind CSS, serta Figma.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -248,6 +279,30 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
+              {contactEmail ? (
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#0F766E]/90 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#14B8A6]/90"
+                >
+                  Kirim Email
+                </a>
+              ) : null}
+              {linkedInUrl ? (
+                <a
+                  href={linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FAFAFA] px-4 py-2 text-sm font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
+                >
+                  <span>LinkedIn</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    ↗
+                  </span>
+                </a>
+              ) : null}
               <a
                 href={GITHUB_PROFILE_URL}
                 target="_blank"
