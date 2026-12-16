@@ -49,7 +49,7 @@ export default function HomePage() {
       category: "Web App · PWA Offline",
       description:
         "Buku servis digital & inspektor anatomi motor Indonesia—katalog 80 model & spesifikasi OEM, 42 suku cadang pemicu ganda KM & bulan, foto asli IndexedDB, pajak STNK (.ics), serta sertifikat rawat .PNG.",
-      appUrl: "https://rawatmotor.vercel.app",
+      appUrl: "https://rawatmotor-dusky.vercel.app",
       sourceUrl: "https://github.com/Fadil12121212/rawatmotor",
       techStack: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "PWA"],
     },
