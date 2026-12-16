@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
             color: "#52525B",
           }}
         >
-          <span>07 Proyek &amp; Studi Kasus · Local-First &amp; WASM</span>
+          <span>02 Proyek Aktif · Local-First &amp; WASM</span>
           <span>Next.js · TypeScript · Tailwind CSS</span>
         </div>
       </div>

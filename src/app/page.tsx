@@ -7,15 +7,10 @@ const GITHUB_PROFILE_URL = "https://github.com/Fadil12121212";
 const RAWATMOTOR_URL = "https://rawatmotor-dusky.vercel.app";
 const RAPIGAMBAR_URL = "https://rapigambar.vercel.app";
 
-function getOptionalUrl(value: string | undefined): string | undefined {
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : undefined;
-}
-
 const HERO_METRICS = [
-  "07 Proyek & Studi Kasus",
+  "02 Proyek Aktif Terpublikasi",
   "Arsitektur Local-First & WASM",
-  "Next.js · TypeScript · Figma",
+  "Next.js · TypeScript · Tailwind CSS",
 ];
 
 const TECHNICAL_PRINCIPLES = [
@@ -36,99 +31,40 @@ const TECHNICAL_PRINCIPLES = [
   },
 ];
 
+const PROJECTS: ProjectItem[] = [
+  {
+    index: "01",
+    name: "RawatMotor",
+    category: "WEB APP · OFFLINE PWA",
+    description:
+      "Buku servis digital dan inspektor anatomi motor Indonesia berbasis local-first. Mencakup katalog 80+ model motor beserta spesifikasi OEM, pelacakan 42 komponen dengan pemicu ganda kilometer & bulan, penyimpanan foto asli di IndexedDB, pengingat pajak STNK/SIM C (.ics), Mode Bengkel, serta ekspor Sertifikat Rawat beresolusi tinggi (.PNG).",
+    metrics: ["80+ Model Motor", "42 Suku Cadang", "100% Offline PWA"],
+    appUrl: RAWATMOTOR_URL,
+    sourceUrl: "https://github.com/Fadil12121212/rawatmotor",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "IndexedDB",
+      "Service Worker",
+    ],
+  },
+  {
+    index: "02",
+    name: "RapiGambar",
+    category: "WEB APP · CLIENT-SIDE WASM",
+    description:
+      "Studio pengolahan gambar yang berjalan sepenuhnya di browser pengguna tanpa mengunggah berkas ke server. Dilengkapi penghapus latar belakang berbasis AI (BRIA RMBG-1.4), kompresi massal dalam arsip .ZIP, konversi format modern, preset ukuran pas foto, serta pembersih metadata EXIF dan koordinat GPS.",
+    metrics: ["ONNX / WASM", "Zero Server Upload", "Batch .ZIP"],
+    appUrl: RAPIGAMBAR_URL,
+    sourceUrl: "https://github.com/Fadil12121212/rapigambar",
+    techStack: ["Next.js", "TypeScript", "ONNX Runtime", "WebAssembly"],
+  },
+];
+
 export default function HomePage() {
-  const bacaberkasUrl = getOptionalUrl(process.env.NEXT_PUBLIC_BACABERKAS_URL);
-  const simpanklipUrl = getOptionalUrl(process.env.NEXT_PUBLIC_SIMPANKLIP_URL);
   const contactEmail = CONTACT_EMAIL.trim();
   const linkedInUrl = LINKEDIN_URL.trim();
-
-  const projects: ProjectItem[] = [
-    {
-      index: "01",
-      name: "RawatMotor",
-      category: "WEB APP · OFFLINE PWA",
-      filter: "web-pwa",
-      flagship: true,
-      description:
-        "Buku servis digital & inspektor anatomi motor Indonesia—katalog 80+ model & spesifikasi OEM, 42 suku cadang pemicu ganda KM & bulan, foto asli IndexedDB, pajak STNK .ics, serta sertifikat rawat .PNG.",
-      metrics: ["80+ Model Motor", "42 Suku Cadang", "100% Offline PWA"],
-      appUrl: RAWATMOTOR_URL,
-      sourceUrl: "https://github.com/Fadil12121212/rawatmotor",
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "PWA"],
-    },
-    {
-      index: "02",
-      name: "RapiGambar",
-      category: "WEB APP · CLIENT-SIDE WASM",
-      filter: "ai-wasm",
-      flagship: true,
-      description:
-        "Studio olah gambar langsung di browser—hapus latar AI (BRIA RMBG-1.4), kompresi massal .ZIP, konversi format, preset pas foto, dan pembersih metadata EXIF/GPS.",
-      metrics: ["ONNX / WASM", "Zero Server Upload", "Batch .ZIP"],
-      appUrl: RAPIGAMBAR_URL,
-      sourceUrl: "https://github.com/Fadil12121212/rapigambar",
-      techStack: ["Next.js", "TypeScript", "ONNX Runtime", "WASM"],
-    },
-    {
-      index: "03",
-      name: "Fadil Cell & Mart",
-      category: "FULL-STACK POS · RETAIL & PPOB",
-      filter: "full-stack",
-      flagship: true,
-      description:
-        "Sistem kasir (POS), manajemen stok, dan pembukuan toko ritel terpadu untuk transaksi sembako dan produk digital/PPOB. Mendukung pembagian peran kasir berbasis PIN, pencatatan multi-dompet dan kasbon, rekonsiliasi shift, analitik laba rugi, serta cetak struk thermal 58mm.",
-      metrics: ["POS & PPOB", "Struk Thermal 58mm", "106 Unit Test"],
-      techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "SQLite", "Prisma"],
-    },
-    {
-      index: "04",
-      name: "GR Persija — Giacarta Ragazzi",
-      category: "UI/UX DESIGN SYSTEM · FIGMA",
-      filter: "ui-ux",
-      flagship: true,
-      description:
-        "Eksplorasi sistem desain aplikasi mobile bertema gelap (Dark Mode) untuk komunitas suporter sepak bola—mencakup alur pemesanan tiket pertandingan, katalog merchandise, dan pelacakan perjalanan tandang (away-day).",
-      showWireframe: true,
-      techStack: [
-        "Figma",
-        "UI/UX Design",
-        "Dark Mode System",
-        "Mobile Prototyping",
-      ],
-    },
-    {
-      index: "05",
-      name: "BacaBerkas",
-      category: "UTILITAS DOKUMEN",
-      filter: "web-pwa",
-      description:
-        "Pembaca dan pemeriksa berkas dokumen langsung di perangkat tanpa unggah ke server.",
-      appUrl: bacaberkasUrl,
-      sourceUrl: "https://github.com/Fadil12121212/bacaberkas",
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-      index: "06",
-      name: "SimpanKlip",
-      category: "ARSIP TAUTAN",
-      filter: "web-pwa",
-      description:
-        "Aplikasi web untuk menyimpan, mengelompokkan, dan mengarsipkan tautan serta klip media secara terstruktur.",
-      appUrl: simpanklipUrl,
-      sourceUrl: "https://github.com/Fadil12121212/simpanklip",
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-      index: "07",
-      name: "Student Deadline Reminder",
-      category: "MOBILE · FLUTTER",
-      filter: "mobile",
-      description:
-        "Aplikasi mobile pengingat tenggat tugas kuliah yang ringkas dan terstruktur.",
-      sourceUrl: "https://github.com/Fadil12121212/student-deadline-reminder",
-      techStack: ["Flutter", "Dart"],
-    },
-  ];
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -204,11 +140,11 @@ export default function HomePage() {
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             Mahasiswa Sistem Informasi di Universitas Bina Sarana Informatika
-            yang merancang dan membangun aplikasi web utilitas berbasis browser,
-            sistem kasir operasional, serta Progressive Web App (PWA)
-            berarsitektur local-first. Berfokus pada kecepatan akses, privasi
-            data di perangkat pengguna, dan desain antarmuka bersih menggunakan
-            Next.js, TypeScript, Tailwind CSS, serta Figma.
+            yang merancang dan membangun aplikasi web utilitas berbasis browser
+            serta Progressive Web App (PWA) berarsitektur local-first. Berfokus
+            pada kecepatan akses, privasi data di perangkat pengguna, dan
+            antarmuka bersih menggunakan Next.js, TypeScript, serta Tailwind
+            CSS.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -246,7 +182,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ProjectCatalog projects={projects} />
+        <ProjectCatalog projects={PROJECTS} />
 
         <section id="pendekatan" className="mt-16 scroll-mt-24 sm:mt-24">
           <div className="mb-6 border-b border-[#E4E4E0] pb-4 dark:border-[#27272A]">
