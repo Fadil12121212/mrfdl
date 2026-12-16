@@ -17,15 +17,16 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0F766E",
-          color: "#FFFFFF",
-          fontSize: 112,
+          backgroundColor: "#111113",
+          color: "#FAFAFA",
+          fontSize: 56,
           fontWeight: 700,
+          letterSpacing: "0.06em",
           borderRadius: 36,
-          fontFamily: "sans-serif",
+          fontFamily: "monospace",
         }}
       >
-        m
+        MAF
       </div>
     ),
     { ...size }

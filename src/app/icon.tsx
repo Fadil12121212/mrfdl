@@ -17,15 +17,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0F766E",
-          color: "#FFFFFF",
-          fontSize: 20,
+          backgroundColor: "#111113",
+          color: "#FAFAFA",
+          fontSize: 11,
           fontWeight: 700,
-          borderRadius: 6,
-          fontFamily: "sans-serif",
+          letterSpacing: "0.06em",
+          borderRadius: 7,
+          fontFamily: "monospace",
         }}
       >
-        m
+        MAF
       </div>
     ),
     { ...size }

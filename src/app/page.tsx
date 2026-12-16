@@ -1,41 +1,37 @@
+import { CopyLinkButton } from "@/components/CopyLinkButton";
+import { ProjectCatalog, type ProjectItem } from "@/components/ProjectCatalog";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-interface ProjectItem {
-  name: string;
-  category: string;
-  description: string;
-  appUrl?: string;
-  sourceUrl: string;
-  techStack: string[];
-}
-
-interface TechnicalPrinciple {
-  title: string;
-  description: string;
-}
-
 const GITHUB_PROFILE_URL = "https://github.com/Fadil12121212";
+const RAWATMOTOR_URL = "https://rawatmotor-dusky.vercel.app";
+const RAPIGAMBAR_URL = "https://rapigambar.vercel.app";
 
 function getOptionalUrl(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
 }
 
-const TECHNICAL_PRINCIPLES: TechnicalPrinciple[] = [
+const HERO_METRICS = [
+  "05 Proyek Terpublikasi",
+  "Arsitektur Local-First & WASM",
+  "Next.js · TypeScript · Figma",
+];
+
+const TECHNICAL_PRINCIPLES = [
   {
-    title: "Pemrosesan Lokal",
+    index: "01 / PEMROSESAN LOKAL",
     description:
-      "Mengutamakan eksekusi langsung di browser pengguna untuk menjaga privasi berkas dan kecepatan akses.",
+      "Eksekusi langsung di browser (IndexedDB, WASM, Canvas) demi privasi berkas dan kecepatan respons.",
   },
   {
-    title: "Antarmuka Tanpa Gangguan",
+    index: "02 / ANTARMUKA TANPA GANGGUAN",
     description:
-      "Tata letak fokus pada fungsi utama tanpa iklan, pop-up, maupun langkah pendaftaran yang rumit.",
+      "Fokus pada fungsi inti dan tipografi jelas tanpa iklan, pop-up, maupun pendaftaran rumit.",
   },
   {
-    title: "Tumpukan Modern",
+    index: "03 / TUMPUKAN MODERN",
     description:
-      "Dibangun di atas TypeScript, Next.js App Router, dan Tailwind CSS.",
+      "Dibangun dengan TypeScript, Next.js App Router, dan Tailwind CSS yang teruji serta mudah dipelihara.",
   },
 ];
 
@@ -45,35 +41,47 @@ export default function HomePage() {
 
   const projects: ProjectItem[] = [
     {
+      index: "01",
       name: "RawatMotor",
-      category: "Web App · PWA Offline",
+      category: "WEB APP · OFFLINE PWA",
+      filter: "web-pwa",
+      flagship: true,
       description:
-        "Buku servis digital & inspektor anatomi motor Indonesia—katalog 80 model & spesifikasi OEM, 42 suku cadang pemicu ganda KM & bulan, foto asli IndexedDB, pajak STNK (.ics), serta sertifikat rawat .PNG.",
-      appUrl: "https://rawatmotor-dusky.vercel.app",
+        "Buku servis digital & inspektor anatomi motor Indonesia—katalog 80+ model & spesifikasi OEM, 42 suku cadang pemicu ganda KM & bulan, foto asli IndexedDB, pajak STNK .ics, serta sertifikat rawat .PNG.",
+      metrics: ["80+ Model Motor", "42 Suku Cadang", "100% Offline PWA"],
+      appUrl: RAWATMOTOR_URL,
       sourceUrl: "https://github.com/Fadil12121212/rawatmotor",
       techStack: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "PWA"],
     },
     {
+      index: "02",
       name: "RapiGambar",
-      category: "Web App · Client-Side WASM",
+      category: "WEB APP · CLIENT-SIDE WASM",
+      filter: "ai-wasm",
+      flagship: true,
       description:
         "Studio olah gambar langsung di browser—hapus latar AI (BRIA RMBG-1.4), kompresi massal .ZIP, konversi format, preset pas foto, dan pembersih metadata EXIF/GPS.",
-      appUrl: "https://rapigambar.vercel.app",
+      metrics: ["ONNX / WASM", "Zero Server Upload", "Batch .ZIP"],
+      appUrl: RAPIGAMBAR_URL,
       sourceUrl: "https://github.com/Fadil12121212/rapigambar",
-      techStack: ["Next.js", "TypeScript", "ONNX / WASM"],
+      techStack: ["Next.js", "TypeScript", "ONNX Runtime", "WASM"],
     },
     {
+      index: "03",
       name: "BacaBerkas",
-      category: "Web App · Utilitas Dokumen",
+      category: "UTILITAS DOKUMEN",
+      filter: "web-pwa",
       description:
-        "Utilitas web untuk membaca, memeriksa, dan mengolah dokumen secara cepat langsung di perangkat tanpa unggah ke server.",
+        "Pembaca dan pemeriksa berkas dokumen langsung di perangkat tanpa unggah ke server.",
       appUrl: bacaberkasUrl,
       sourceUrl: "https://github.com/Fadil12121212/bacaberkas",
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
+      index: "04",
       name: "SimpanKlip",
-      category: "Web App · Arsip Tautan",
+      category: "ARSIP TAUTAN",
+      filter: "web-pwa",
       description:
         "Aplikasi web untuk menyimpan, mengelompokkan, dan mengarsipkan tautan serta klip media secara terstruktur.",
       appUrl: simpanklipUrl,
@@ -81,10 +89,12 @@ export default function HomePage() {
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
+      index: "05",
       name: "Student Deadline Reminder",
-      category: "Mobile · Flutter",
+      category: "MOBILE · FLUTTER",
+      filter: "mobile",
       description:
-        "Aplikasi pengingat tenggat tugas kuliah yang ringkas dan terstruktur.",
+        "Aplikasi mobile pengingat tenggat tugas kuliah yang ringkas dan terstruktur.",
       sourceUrl: "https://github.com/Fadil12121212/student-deadline-reminder",
       techStack: ["Flutter", "Dart"],
     },
@@ -92,167 +102,203 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="h-14 border-b border-border bg-bg">
-        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#E4E4E0] bg-[#FAFAFA]/85 backdrop-blur-md dark:border-[#27272A] dark:bg-[#09090B]/85">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <a
             href="#"
-            className="inline-flex min-w-0 items-center gap-2 text-xs font-semibold tracking-tight text-text sm:gap-2.5 sm:text-sm"
+            className="inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-[#111113] dark:text-[#FAFAFA]"
           >
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-white">
-              m
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#111113] font-mono text-xs font-semibold tracking-wider text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#111113]">
+              MAF
             </span>
-            <span className="whitespace-nowrap">Muhammad Ahmad Fadilah</span>
+            <span className="hidden whitespace-nowrap sm:inline">
+              Muhammad Ahmad Fadilah
+            </span>
+            <span className="whitespace-nowrap sm:hidden">
+              M. Ahmad Fadilah
+            </span>
           </a>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <nav
+            aria-label="Navigasi utama"
+            className="flex shrink-0 items-center gap-2 sm:gap-5"
+          >
+            <a
+              href="#katalog"
+              className="hidden text-sm font-medium text-[#52525B] transition-colors hover:text-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA] md:inline-flex"
+            >
+              Katalog
+            </a>
+            <a
+              href="#pendekatan"
+              className="hidden text-sm font-medium text-[#52525B] transition-colors hover:text-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA] md:inline-flex"
+            >
+              Pendekatan
+            </a>
             <a
               href={GITHUB_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-text-muted transition-colors hover:text-text"
+              className="group inline-flex min-h-10 items-center gap-1 px-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
             >
-              GitHub
+              <span>GitHub</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
             </a>
             <ThemeToggle />
-          </div>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
-        <section className="max-w-2xl">
-          <h1 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 sm:py-20">
+        <section>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E0] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#52525B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA]">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
+            />
+            <span>TERBUKA UNTUK KOLABORASI &amp; MAGANG · JAKARTA, ID</span>
+          </div>
+
+          <h1 className="mt-6 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#111113] dark:text-[#FAFAFA] sm:text-5xl">
             Muhammad Ahmad Fadilah
           </h1>
-          <p className="mt-2 text-base font-medium text-accent sm:text-lg">
+
+          <p className="mt-3 text-lg font-medium text-[#0F766E] dark:text-[#14B8A6] sm:text-xl">
             Full-Stack Web Developer &amp; UI/UX Designer
           </p>
-          <p className="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">
-            Saya Muhammad Ahmad Fadilah, mahasiswa Sistem Informasi dan
-            pengembang aplikasi web yang membangun katalog utilitas berbasis
-            browser (RapiGambar, BacaBerkas, SimpanKlip) serta aplikasi PWA
-            local-first seperti RawatMotor menggunakan Next.js, TypeScript, dan
-            Tailwind CSS.
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+            Mahasiswa Sistem Informasi yang merancang dan membangun aplikasi web
+            utilitas berbasis browser, sistem kasir operasional, serta
+            Progressive Web App (PWA) berarsitektur local-first. Berfokus pada
+            kecepatan akses, privasi data di perangkat pengguna, dan antarmuka
+            bersih menggunakan Next.js, TypeScript, serta Tailwind CSS.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#katalog"
-              className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#111113] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#111113]/90 dark:bg-[#FAFAFA] dark:text-[#111113] dark:hover:bg-[#FAFAFA]/90"
             >
-              Lihat Katalog Aplikasi
+              Lihat Katalog Proyek
             </a>
             <a
               href={GITHUB_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-text-muted"
+              className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E0] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#111113] transition-colors hover:border-[#111113]/40 dark:border-[#27272A] dark:bg-[#111113] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]/30"
             >
-              Profil GitHub
+              <span>GitHub</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
             </a>
           </div>
-        </section>
 
-        <section id="katalog" className="mt-16 scroll-mt-10 sm:mt-20">
-          <div className="mb-6 flex items-baseline justify-between border-b border-border pb-3">
-            <h2 className="text-lg font-semibold tracking-tight text-text">
-              Katalog Utilitas &amp; Proyek Pilihan
-            </h2>
-            <span className="font-mono text-xs text-text-muted">
-              {projects.length} proyek
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.name}
-                className="flex flex-col justify-between rounded-lg border border-border bg-surface p-6"
+          <div className="mt-10 grid grid-cols-1 divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-[#FFFFFF] dark:divide-[#27272A] dark:border-[#27272A] dark:bg-[#111113] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {HERO_METRICS.map((metric) => (
+              <div
+                key={metric}
+                className="px-4 py-3.5 font-mono text-xs font-medium tabular-nums text-[#52525B] dark:text-[#A1A1AA]"
               >
-                <div>
-                  <span className="inline-block rounded bg-badge-bg px-2 py-0.5 font-mono text-xs text-text-muted">
-                    {project.category}
-                  </span>
-                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-text">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="mt-6">
-                  <div className="mb-4 flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-text-muted"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    {project.appUrl ? (
-                      <a
-                        href={project.appUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center rounded-md bg-accent px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
-                      >
-                        Buka Aplikasi
-                      </a>
-                    ) : null}
-                    <a
-                      href={project.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-md border border-border bg-bg px-3.5 py-2 text-xs font-medium text-text transition-colors hover:border-text-muted"
-                    >
-                      Kode Sumber
-                    </a>
-                  </div>
-                </div>
-              </article>
+                {metric}
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="mt-16 sm:mt-20">
-          <div className="mb-6 border-b border-border pb-3">
-            <h2 className="text-lg font-semibold tracking-tight text-text">
+        <ProjectCatalog projects={projects} />
+
+        <section id="pendekatan" className="mt-16 scroll-mt-24 sm:mt-24">
+          <div className="mb-6 border-b border-[#E4E4E0] pb-4 dark:border-[#27272A]">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-[#111113] dark:text-[#FAFAFA] sm:text-2xl">
               Pendekatan Teknis
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-[#FFFFFF] dark:divide-[#27272A] dark:border-[#27272A] dark:bg-[#111113] md:grid-cols-3 md:divide-x md:divide-y-0">
             {TECHNICAL_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.title}
-                className="rounded-lg border border-border bg-surface p-5"
-              >
-                <h3 className="text-sm font-semibold text-text">
-                  {principle.title}
+              <div key={principle.index} className="p-6">
+                <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
+                  {principle.index}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
                   {principle.description}
                 </p>
               </div>
             ))}
           </div>
+
+          <div className="mt-6 flex flex-col justify-between gap-5 rounded-xl border border-[#E4E4E0] bg-[#FFFFFF] p-6 dark:border-[#27272A] dark:bg-[#111113] sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                KOLABORASI &amp; KONTAK CEPAT
+              </p>
+              <p className="mt-1.5 text-base font-semibold tracking-tight text-[#111113] dark:text-[#FAFAFA]">
+                Tertarik berdiskusi mengenai proyek web, utilitas browser, atau
+                kesempatan magang?
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#111113] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#111113]/90 dark:bg-[#FAFAFA] dark:text-[#111113] dark:hover:bg-[#FAFAFA]/90"
+              >
+                <span>Profil GitHub</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
+              </a>
+              <CopyLinkButton />
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t border-border bg-bg py-6">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-text-muted sm:px-6">
+      <footer className="border-t border-[#E4E4E0] bg-[#FAFAFA] py-6 dark:border-[#27272A] dark:bg-[#09090B]">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#52525B] dark:text-[#A1A1AA] sm:px-6">
           <span>© 2026 Muhammad Ahmad Fadilah</span>
-          <a
-            href={GITHUB_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono transition-colors hover:text-text"
-          >
-            github.com/Fadil12121212
-          </a>
+          <div className="flex items-center gap-3 font-mono">
+            <a
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#111113] dark:hover:text-[#FAFAFA]"
+            >
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={RAWATMOTOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#111113] dark:hover:text-[#FAFAFA]"
+            >
+              RawatMotor
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={RAPIGAMBAR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#111113] dark:hover:text-[#FAFAFA]"
+            >
+              RapiGambar
+            </a>
+          </div>
         </div>
       </footer>
     </div>
