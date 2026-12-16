@@ -18,23 +18,25 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mrfdl.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "mrfdl — Katalog Utilitas Web",
+  title: "Muhammad Ahmad Fadilah — Full-Stack Web Developer & UI/UX Designer",
   description:
-    "Katalog utilitas web ringan, cepat, dan berjalan langsung di browser untuk produktivitas harian oleh mrfdl.",
+    "Portofolio resmi Muhammad Ahmad Fadilah. Kumpulan aplikasi web utilitas berbasis browser, sistem POS, dan PWA local-first berbasis Next.js dan TypeScript.",
+  authors: [{ name: "Muhammad Ahmad Fadilah" }],
+  creator: "Muhammad Ahmad Fadilah",
   openGraph: {
     type: "website",
     locale: "id_ID",
     url: siteUrl,
-    siteName: "mrfdl",
-    title: "mrfdl — Katalog Utilitas Web",
+    siteName: "Muhammad Ahmad Fadilah",
+    title: "Muhammad Ahmad Fadilah — Full-Stack Web Developer & UI/UX Designer",
     description:
-      "Membangun utilitas web yang ringan, cepat, dan berjalan langsung di browser untuk produktivitas harian.",
+      "Portofolio resmi Muhammad Ahmad Fadilah. Kumpulan aplikasi web utilitas berbasis browser, sistem POS, dan PWA local-first berbasis Next.js dan TypeScript.",
   },
   twitter: {
     card: "summary",
-    title: "mrfdl — Katalog Utilitas Web",
+    title: "Muhammad Ahmad Fadilah — Full-Stack Web Developer & UI/UX Designer",
     description:
-      "Membangun utilitas web yang ringan, cepat, dan berjalan langsung di browser untuk produktivitas harian.",
+      "Portofolio resmi Muhammad Ahmad Fadilah. Kumpulan aplikasi web utilitas berbasis browser, sistem POS, dan PWA local-first berbasis Next.js dan TypeScript.",
   },
 };
 

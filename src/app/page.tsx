@@ -93,18 +93,18 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="h-14 border-b border-border bg-bg">
-        <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <a
             href="#"
-            className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-text"
+            className="inline-flex min-w-0 items-center gap-2 text-xs font-semibold tracking-tight text-text sm:gap-2.5 sm:text-sm"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-white">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent font-mono text-sm font-bold text-white">
               m
             </span>
-            <span>mrfdl</span>
+            <span className="whitespace-nowrap">Muhammad Ahmad Fadilah</span>
           </a>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <a
               href={GITHUB_PROFILE_URL}
               target="_blank"
@@ -121,11 +121,17 @@ export default function HomePage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
         <section className="max-w-2xl">
           <h1 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
-            mrfdl
+            Muhammad Ahmad Fadilah
           </h1>
+          <p className="mt-2 text-base font-medium text-accent sm:text-lg">
+            Full-Stack Web Developer &amp; UI/UX Designer
+          </p>
           <p className="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">
-            Membangun utilitas web yang ringan, cepat, dan berjalan langsung di
-            browser untuk produktivitas harian.
+            Saya Muhammad Ahmad Fadilah, mahasiswa Sistem Informasi dan
+            pengembang aplikasi web yang membangun katalog utilitas berbasis
+            browser (RapiGambar, BacaBerkas, SimpanKlip) serta aplikasi PWA
+            local-first seperti RawatMotor menggunakan Next.js, TypeScript, dan
+            Tailwind CSS.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
@@ -237,8 +243,8 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-border bg-bg py-6">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-text-muted sm:px-6">
-          <span>© 2026 mrfdl</span>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-text-muted sm:px-6">
+          <span>© 2026 Muhammad Ahmad Fadilah</span>
           <a
             href={GITHUB_PROFILE_URL}
             target="_blank"
